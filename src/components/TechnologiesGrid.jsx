@@ -16,8 +16,10 @@ import {
 import {
   faCloudMeatball,
   faCode,
+  faGears,
   faHashtag,
   faPepperHot,
+  faRobot,
   faServer,
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -37,6 +39,8 @@ const iconMap = {
   faGithub,
   faPepperHot,
   faHashtag,
+  faRobot,
+  faGears,
   faCloudMeatball,
   faServer,
   faUnity,
@@ -54,6 +58,12 @@ function pickBestCols(total, width) {
   // Prefer perfect division (equal rows)
   const perfect = candidates.find((c) => total % c === 0);
   if (perfect) return perfect;
+
+  // Next best: a last row with several icons that can be centered exactly
+  const centered = candidates.find(
+    (c) => total % c > 1 && (c - (total % c)) % 2 === 0
+  );
+  if (centered) return centered;
 
   // Otherwise, keep the base cols
   return base;

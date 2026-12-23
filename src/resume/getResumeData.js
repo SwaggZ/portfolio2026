@@ -1,4 +1,5 @@
 import experience from "../data/experience.json";
+import { HEADLINE } from "../data/headline";
 import projects from "../data/projects.json";
 import technologies from "../data/technologies.json";
 
@@ -11,7 +12,7 @@ export const RESUME_DEFAULTS = {
   maxWork: 2,
   maxPositionsPerOrg: 3,
   maxEdu: 5,
-  maxSkills: 12,
+  maxSkills: 14,
 };
 
 /* =======================
@@ -93,7 +94,7 @@ export function getResumeData(limits = {}) {
   return {
     header: {
       name: "Aviv Tenenbaum Haddar",
-      title: "Full-Stack & Game Developer",
+      title: HEADLINE,
       location: "Modi'in, Israel",
       email: "avivdth@gmail.com",
       links: [
@@ -107,7 +108,7 @@ export function getResumeData(limits = {}) {
     },
 
     summary:
-      "Software engineering student driven to build polished web and Unity products, with a strong foundation in full-stack development, IT, networking, and intelligence systems.",
+      "Software engineering student driven to build polished web and Unity products, with a strong foundation in full-stack development, AI integration, IT, networking, and intelligence systems.",
 
     projects: getTopProjects(o.maxProjects),
     work: getTopWork(experience, o.maxWork, o.maxPositionsPerOrg),
