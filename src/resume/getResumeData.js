@@ -116,5 +116,12 @@ export function getResumeData(limits = {}) {
       .map((t) => t.name)
       .filter(Boolean)
       .slice(0, o.maxSkills),
+    hobbies: [
+      "Web & game development",
+      "Music production & remixing",
+      "Exploring game genres for inspiration",
+      "Sports & weightlifting",
+    ],
+    languages: ["Hebrew: Native", "English: Fluent"],
   };
 }
