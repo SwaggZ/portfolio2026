@@ -23,6 +23,7 @@ import { useNavigate } from "react-router-dom";
 
 import { useEffect } from "react";
 import { setMeta, setOg, setCanonical } from "../utills/seo";
+import { openResumePdf } from "../resume/openResumePdf";
 
 function getLatestTimestamp(item) {
   if (!item.positions?.length) return 0;
@@ -60,39 +61,6 @@ export default function Landing() {
     setOg("og:url", `${base}/`);
     setCanonical(`${base}/`);
   }, []);
-
-  const isMobile = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-  const downloadResume = () => {
-    if (isMobile()) {
-      // Mobile: download the hard copy
-      window.open("/Aviv Tenenbaum _ Resume.pdf", "_blank", "noopener,noreferrer");
-      return;
-    }
-
-    // Desktop: dynamic print from /resume
-    const iframe = document.createElement("iframe");
-    iframe.style.position = "fixed";
-    iframe.style.right = "0";
-    iframe.style.bottom = "0";
-    iframe.style.width = "0";
-    iframe.style.height = "0";
-    iframe.style.border = "0";
-    iframe.style.visibility = "hidden";
-
-    iframe.src = "/resume";
-
-    iframe.onload = () => {
-      iframe.contentWindow?.focus();
-      iframe.contentWindow?.print();
-
-      setTimeout(() => {
-        document.body.removeChild(iframe);
-      }, 1000);
-    };
-
-    document.body.appendChild(iframe);
-  };
 
   const navigate = useNavigate();
 
@@ -144,7 +112,7 @@ export default function Landing() {
               {/* Resume button: text + icon */}
               <motion.button
                 className="btnPrimary btnWithIcon"
-                onClick={downloadResume}
+                onClick={openResumePdf}
                 variants={fadeUp}
               >
                 <span>Resume </span>

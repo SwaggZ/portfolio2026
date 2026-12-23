@@ -32,4 +32,6 @@ A position matches when the organisation and start date are the same; small name
 
 After adding a position, write its bullets by hand. A new organisation also needs an `image` and a `score`; `/resume` shows only the two highest-scored organisations.
 
+The resume PDF needs no separate update. `npm run build` creates it from the same data, and every device downloads that file.
+
 Run the import's tests with `npm test`.

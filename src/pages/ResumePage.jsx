@@ -1,4 +1,5 @@
 import useAutoFitResume from "../hooks/useAutoFitPage";
+import { openResumePdf } from "../resume/openResumePdf";
 import "../styles/resume.css";
 
 function Section({ title, children }) {
@@ -49,6 +50,8 @@ export default function ResumePage() {
     projects = [],
     work = [],
     education = [],
+    hobbies = [],
+    languages = [],
     summary = "",
   } = data;
 
@@ -74,7 +77,7 @@ export default function ResumePage() {
           </div>
         </div>
 
-        <button className="rBtn noPrint" onClick={() => window.print()}>
+        <button className="rBtn noPrint" onClick={openResumePdf}>
           Download PDF
         </button>
       </header>
@@ -161,17 +164,17 @@ export default function ResumePage() {
 
           <Section title="Hobbies">
             <ul className="rBullets">
-              <li>Web & game development</li>
-              <li>Music production & remixing</li>
-              <li>Exploring game genres for inspiration</li>
-              <li>Sports & weightlifting</li>
+              {hobbies.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
             </ul>
           </Section>
 
           <Section title="Languages">
             <ul className="rBullets">
-              <li>Hebrew: Native</li>
-              <li>English: Fluent</li>
+              {languages.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
             </ul>
           </Section>
         </aside>
