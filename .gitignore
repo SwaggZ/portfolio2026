@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# LinkedIn data exports (personal data)
+*LinkedInDataExport*
+*.csv
+*.zip
+!scripts/fixtures/*.csv
