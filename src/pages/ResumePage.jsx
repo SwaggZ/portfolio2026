@@ -1,3 +1,4 @@
+import Headline from "../components/Headline";
 import useAutoFitResume from "../hooks/useAutoFitPage";
 import { openResumePdf } from "../resume/openResumePdf";
 import "../styles/resume.css";
@@ -62,7 +63,9 @@ export default function ResumePage() {
       <header className="rTop">
         <div>
           <h1 className="rName">{header.name ?? "Your Name"}</h1>
-          <div className="rTitle">{header.title ?? ""}</div>
+          <div className="rTitle">
+            <Headline text={header.title ?? ""} />
+          </div>
 
           <div className="rContactLine">
             {header.location ? <span>{header.location}</span> : null}

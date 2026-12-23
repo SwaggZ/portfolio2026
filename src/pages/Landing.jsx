@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
 import Navbar from "../components/Navbar";
+import Headline from "../components/Headline";
 import SegmentToggle from "../components/SegmentToggle";
 import TimelineSection from "../components/TimeLineSection";
 import ProjectsCarousel from "../components/ProjectCarousel";
 import TechnologiesGrid from "../components/TechnologiesGrid";
 import experience from "../data/experience.json";
+import { HEADLINE } from "../data/headline";
 import "../styles/landing.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFileArrowDown, faEnvelope } from "@fortawesome/free-solid-svg-icons";
@@ -48,15 +50,15 @@ function sortLatestFirst(items) {
 export default function Landing() {
   useEffect(() => {
     const base = "https://avivs-portfolio.onrender.com";
-    document.title = "Aviv Tenenbaum | Full Stack & Game Dev";
+    document.title = `Aviv Tenenbaum | ${HEADLINE}`;
     setMeta(
       "description",
-      "Full Stack & Game Dev from Israel. React projects, experience, and contact."
+      `${HEADLINE}. Based in Israel. React projects, experience, and contact.`
     );
-    setOg("og:title", "Aviv Tenenbaum | Full Stack & Game Dev");
+    setOg("og:title", `Aviv Tenenbaum | ${HEADLINE}`);
     setOg(
       "og:description",
-      "Full Stack & Game Dev from Israel. React projects, experience, and contact."
+      `${HEADLINE}. Based in Israel. React projects, experience, and contact.`
     );
     setOg("og:url", `${base}/`);
     setCanonical(`${base}/`);
@@ -99,7 +101,7 @@ export default function Landing() {
               Hey, I&apos;m Aviv
             </motion.p>
             <motion.h1 className="heroTitle" variants={fadeUp}>
-              Full Stack & Game Dev
+              <Headline text={HEADLINE} />
             </motion.h1>
             <motion.p className="heroSubtitle" variants={fadeUp}>
               Loves <span className="pill">Coding</span>,{" "}
