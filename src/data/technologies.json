@@ -73,6 +73,18 @@
       "color": "#a46bff"
     },
     {
+      "id": "ai-integration",
+      "name": "AI Integration",
+      "fa": "faRobot",
+      "color": "#a855f7"
+    },
+    {
+      "id": "automation",
+      "name": "Automation",
+      "fa": "faGears",
+      "color": "#14b8a6"
+    },
+    {
       "id": "rest",
       "name": "Rest API",
       "fa": "faCloudMeatball",
