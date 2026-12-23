@@ -1,6 +1,27 @@
 {
   "work": [
     {
+      "id": "work-technion",
+      "org": "Technion - Israel Institute of Technology",
+      "score": 100,
+      "image": "/images/work/technion.webp",
+      "positions": [
+        {
+          "id": "work-technion-network-administrator-2026",
+          "role": "Network Administrator",
+          "startDate": "2026-10-01",
+          "endDate": null,
+          "description": "",
+          "bullets": [
+            "Administering and troubleshooting network infrastructure, Windows systems, and enterprise IT services.",
+            "Resolving complex technical incidents involving networking, hardware, software, and SAP.",
+            "Planning infrastructure improvements, server and storage solutions, and network optimization.",
+            "Improving IT operations through technical documentation, troubleshooting, and workflow optimization."
+          ]
+        }
+      ]
+    },
+    {
       "id": "work-idf-intel",
       "org": "Israeli Military Intelligence",
       "score": 100,
@@ -46,10 +67,8 @@
           "role": "Tech Specialist Consultant & Instructor",
           "startDate": "2025-08-01",
           "endDate": "2026-08-01",
-          "description": "Ongoing technical role supporting systems, projects, and operational requirements.",
-          "bullets": [
-            "Supporting technical operations and internal tooling as needed."
-          ]
+          "description": "Provided technological consulting and training to an Israeli Defense Forces intelligence unit. This included leading data optimization projects, developing training curricula, and managing departmental operations. Furthermore, I provided expert advice on web development, network administration, and project implementation.",
+          "bullets": []
         }
       ]
     },
@@ -87,26 +106,6 @@
           "bullets": [
             "Resolved software/hardware/network issues with clear, fast communication.",
             "Helped with system optimization, security hygiene, and software setup."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "work-technion",
-      "org": "Technion - Israel Institute of Technology",
-      "image": "/images/work/technion.webp",
-      "positions": [
-        {
-          "id": "work-technion-network-administrator-2026",
-          "role": "Network Administrator",
-          "startDate": "2026-10-01",
-          "endDate": null,
-          "description": "",
-          "bullets": [
-            "Administering and troubleshooting network infrastructure, Windows systems, and enterprise IT services.",
-            "Resolving complex technical incidents involving networking, hardware, software, and SAP.",
-            "Planning infrastructure improvements, server and storage solutions, and network optimization.",
-            "Improving IT operations through technical documentation, troubleshooting, and workflow optimization."
           ]
         }
       ]
