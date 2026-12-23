@@ -108,7 +108,7 @@ export function getResumeData(limits = {}) {
     },
 
     summary:
-      "Software engineering student driven to build polished web and Unity products, with a strong foundation in full-stack development, IT, networking, and intelligence systems.",
+      "Software engineering student driven to build polished web and Unity products, with a strong foundation in full-stack development, AI integration, IT, networking, and intelligence systems.",
 
     projects: getTopProjects(o.maxProjects),
     work: getTopWork(experience, o.maxWork, o.maxPositionsPerOrg),
