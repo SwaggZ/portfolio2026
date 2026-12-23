@@ -50,7 +50,13 @@ export default function TimelineCard({ item }) {
   return (
     <article className="tCard">
       <div className="tLogoWrap">
-        <img className="tLogo" src={item.image} alt={item.org} loading="lazy" />
+        {item.image ? (
+          <img className="tLogo" src={item.image} alt={item.org} loading="lazy" />
+        ) : (
+          <span className="tLogoInitial" aria-hidden="true">
+            {item.org.charAt(0)}
+          </span>
+        )}
       </div>
 
       <div className="tContent">
