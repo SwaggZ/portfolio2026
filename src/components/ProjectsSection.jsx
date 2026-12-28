@@ -78,7 +78,7 @@ export default function ProjectsSection() {
           <div>
             <h2 className="projectsTitle">Projects</h2>
             <p className="projectsSubtitle">
-              A collection of projects I built — work, personal, academic, and
+              A collection of projects I built - work, personal, academic, and
               experimental.
             </p>
           </div>
@@ -113,7 +113,7 @@ export default function ProjectsSection() {
             >
               <option value="newest">Newest</option>
               <option value="oldest">Oldest</option>
-              <option value="az">A–Z</option>
+              <option value="az">A-Z</option>
             </select>
           </div>
         </motion.header>

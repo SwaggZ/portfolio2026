@@ -102,7 +102,7 @@ export default function ResumePdf({ data, scale = 1 }) {
 
   const position = (p, i) => (
     <View key={i} style={s.item} wrap={false}>
-      {itemTop(p.role, `${p.start} – ${p.end}`)}
+      {itemTop(p.role, `${p.start} - ${p.end}`)}
       <Text style={s.itemSub}>{p.org}</Text>
       {p.description ? <Text style={s.itemText}>{p.description}</Text> : null}
       {bullets(p.bullets)}

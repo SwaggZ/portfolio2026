@@ -106,7 +106,7 @@ export default function ResumePage() {
                   <div className="rItemTop">
                     <div className="rItemTitle">{w.role}</div>
                     <div className="rItemMeta">
-                      {w.start} – {w.end}
+                      {w.start} - {w.end}
                     </div>
                   </div>
 
@@ -137,7 +137,7 @@ export default function ResumePage() {
                   <div className="rItemTop">
                     <div className="rItemTitle">{e.role}</div>
                     <div className="rItemMeta">
-                      {e.start} – {e.end}
+                      {e.start} - {e.end}
                     </div>
                   </div>
 

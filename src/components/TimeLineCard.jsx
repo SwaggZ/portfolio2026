@@ -39,7 +39,7 @@ function getGroupRange(positions) {
     : "";
 
   if (!startLabel) return "";
-  return `${startLabel} — ${endLabel || "Present"}`;
+  return `${startLabel} - ${endLabel || "Present"}`;
 }
 
 export default function TimelineCard({ item }) {
@@ -75,7 +75,7 @@ export default function TimelineCard({ item }) {
                 <div className="tPosTop">
                   <div className="tRole">{p.role}</div>
                   <div className="tPosDates">
-                    {start} — {end}
+                    {start} - {end}
                   </div>
                 </div>
 
