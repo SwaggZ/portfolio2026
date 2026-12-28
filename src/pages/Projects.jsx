@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import Navbar from "../components/Navbar";
 import projectsData from "../data/projects.json";
-import workProjects from "../data/workProjects.json";
+import { workCards } from "../data/workCards";
 import "../styles/work.css";
 import { Link } from "react-router-dom";
 import "../styles/projectsPage.css";
@@ -16,16 +16,6 @@ import { fadeUp } from "../animations/fadeUp";
 
 import { useEffect } from "react";
 import { setMeta, setOg, setCanonical } from "../utills/seo";
-
-const workCards = workProjects.map((p) => ({
-  id: p.id,
-  title: p.title,
-  subtitle: p.tagline,
-  tags: p.tools,
-  score: p.score,
-  steps: p.flow.map((step) => step.title),
-  detailsUrl: `/work/${p.id}`,
-}));
 
 function openInNewTab(url) {
   window.open(url, "_blank", "noopener,noreferrer");

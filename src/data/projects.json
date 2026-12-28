@@ -17,7 +17,7 @@
       ],
       "sourceUrl": null,
       "liveUrl": "https://semoriq.com",
-      "score": 100
+      "score": 97
     },
     {
       "id": "aprtly",
@@ -36,7 +36,7 @@
       ],
       "sourceUrl": null,
       "liveUrl": "https://www.aprtly.com",
-      "score": 98
+      "score": 94
     },
     {
       "id": "portfolio",
@@ -55,7 +55,7 @@
       ],
       "sourceUrl": "https://github.com/SwaggZ/portfolio2026.git",
       "liveUrl": null,
-      "score": 95
+      "score": 50
     },
     {
       "id": "blade-spinners",
@@ -74,7 +74,7 @@
       ],
       "sourceUrl": "https://github.com/SwaggZ/BladeSpinners",
       "liveUrl": null,
-      "score": 80
+      "score": 74
     }
   ],
   "all": [
@@ -95,7 +95,7 @@
       ],
       "sourceUrl": null,
       "liveUrl": "https://semoriq.com",
-      "score": 100
+      "score": 97
     },
     {
       "id": "aprtly",
@@ -114,7 +114,7 @@
       ],
       "sourceUrl": null,
       "liveUrl": "https://www.aprtly.com",
-      "score": 98
+      "score": 94
     },
     {
       "id": "portfolio",
@@ -133,7 +133,7 @@
       ],
       "sourceUrl": "https://github.com/SwaggZ/portfolio2026.git",
       "liveUrl": null,
-      "score": 95
+      "score": 50
     },
     {
       "id": "out-of-phase",
@@ -152,7 +152,7 @@
       ],
       "sourceUrl": "https://github.com/SwaggZ/Out_of_Phase",
       "liveUrl": "https://dambel.itch.io/out-of-phase",
-      "score": 90
+      "score": 71
     },
     {
       "id": "reactflix",
@@ -171,7 +171,7 @@
       ],
       "sourceUrl": "https://github.com/SwaggZ/ReactFlix.git",
       "liveUrl": null,
-      "score": 85
+      "score": 68
     },
     {
       "id": "blade-spinners",
@@ -190,7 +190,7 @@
       ],
       "sourceUrl": "https://github.com/SwaggZ/BladeSpinners",
       "liveUrl": null,
-      "score": 80
+      "score": 74
     },
     {
       "id": "league-of-beans",
@@ -209,7 +209,7 @@
       ],
       "sourceUrl": "https://github.com/SwaggZ/LeagueOfBeans.git",
       "liveUrl": null,
-      "score": 75
+      "score": 84
     },
     {
       "id": "men-day",
@@ -228,7 +228,7 @@
       ],
       "sourceUrl": "https://github.com/SwaggZ/01---Men-DAY.git",
       "liveUrl": null,
-      "score": 65
+      "score": 77
     }
   ]
 }

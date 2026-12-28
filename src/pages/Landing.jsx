@@ -5,7 +5,7 @@ import SegmentToggle from "../components/SegmentToggle";
 import TimelineSection from "../components/TimeLineSection";
 import ProjectsCarousel from "../components/ProjectCarousel";
 import TechnologiesGrid from "../components/TechnologiesGrid";
-import FeaturedWork from "../components/FeaturedWork";
+import { workCards } from "../data/workCards";
 import experience from "../data/experience.json";
 import { HEADLINE } from "../data/headline";
 import "../styles/landing.css";
@@ -174,10 +174,6 @@ export default function Landing() {
           </motion.div>
         </motion.section>
 
-        <motion.div variants={fadeUp} initial="hidden" animate="visible">
-          <FeaturedWork />
-        </motion.div>
-
         {/* WORK / EDUCATION */}
         <motion.section
           className="sectionBlock"
@@ -202,7 +198,10 @@ export default function Landing() {
         </motion.section>
         <motion.div variants={fadeUp} initial="hidden" animate="visible">
           <ProjectsCarousel
-            projects={(projectsData.featured ?? [])
+            projects={[
+              ...(projectsData.featured ?? []),
+              ...workCards.filter((p) => p.featured),
+            ]
               .sort((a, b) => (b.score || 0) - (a.score || 0))
               .slice(0, 5)}
             onViewMore={() => navigate("/projects")}

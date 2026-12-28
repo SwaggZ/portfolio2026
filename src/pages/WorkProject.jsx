@@ -73,9 +73,9 @@ export default function WorkProject() {
 
               {!project.personal && (
                 <p className="workNote">
-                  This work belongs to the Technion, so its source code and a
-                  live link are not shared here. This page describes it at a high
-                  level.
+                  This work was developed by Aviv Tenenbaum Haddar and belongs
+                  to the Technion, so its source code and a live link are not
+                  shared here. This page describes it at a high level.
                 </p>
               )}
             </>

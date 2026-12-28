@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import "./../styles/projects.css";
+import "../styles/work.css";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChevronLeft,
@@ -75,7 +77,7 @@ export default function ProjectsCarousel({ projects = [], onViewMore }) {
           <div>
             <h2 className="projTitle">Featured Projects</h2>
             <p className="projSubtitle">
-              Swipe through couple of my favorite personal projects.
+              Swipe through a couple of my favorite projects.
             </p>
           </div>
 
@@ -136,6 +138,9 @@ export default function ProjectsCarousel({ projects = [], onViewMore }) {
                     animate="center"
                     exit="exit"
                   >
+                    {current.steps ? (
+                      <span>{current.steps.join(" → ")}</span>
+                    ) : (
                     <span>
                       <FontAwesomeIcon icon={faImage} />
                       <br />
@@ -143,6 +148,7 @@ export default function ProjectsCarousel({ projects = [], onViewMore }) {
                       <br />
                       Come back later
                     </span>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -170,7 +176,9 @@ export default function ProjectsCarousel({ projects = [], onViewMore }) {
                 exit="exit"
               >
                 <h3 className="projName">{current.title}</h3>
-                <p className="projDesc">{current.description}</p>
+                <p className="projDesc">
+                  {current.description ?? current.subtitle}
+                </p>
 
                 <div className="projTags">
                   {current.tags?.map((t) => (
@@ -181,6 +189,11 @@ export default function ProjectsCarousel({ projects = [], onViewMore }) {
                 </div>
 
                 <div className="projLinks">
+                  {current.detailsUrl && (
+                    <Link className="workButton" to={current.detailsUrl}>
+                      How it works
+                    </Link>
+                  )}
                   {current.sourceUrl && (
                     <button
                       className="projLinkBtn"
