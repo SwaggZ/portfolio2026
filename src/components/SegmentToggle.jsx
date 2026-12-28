@@ -1,6 +1,14 @@
 import "./../styles/toggle.css";
 
-export default function SegmentToggle({ leftLabel, rightLabel, value, onChange }) {
+/** Two tabs, plus an optional third button that opens another page. */
+export default function SegmentToggle({
+  leftLabel,
+  rightLabel,
+  linkLabel,
+  onLink,
+  value,
+  onChange,
+}) {
   const isRight = value === "right";
 
   return (
@@ -31,6 +39,12 @@ export default function SegmentToggle({ leftLabel, rightLabel, value, onChange }
       >
         {rightLabel}
       </button>
+
+      {linkLabel && (
+        <button type="button" className="segBtn" onClick={onLink}>
+          {linkLabel}
+        </button>
+      )}
     </div>
   );
 }

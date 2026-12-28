@@ -2,20 +2,7 @@
 <html lang="en">
   <head>
     <script>
-      (function () {
-        try {
-          const saved = localStorage.getItem("theme"); // "light" | "dark" | null
-          const systemDark =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-          const theme = saved ? saved : systemDark ? "dark" : "light";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {
-          // if localStorage is blocked, fall back silently
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
+      document.documentElement.setAttribute("data-theme", "dark");
     </script>
     <style>
       html.preload *,
@@ -37,7 +24,7 @@
 
     <meta
       name="description"
-      content="Aviv's Portfolio – Full-Stack & Game Developer | AI Integration & Automation. Web, backend, and game projects built with modern technologies."
+      content="Aviv's Portfolio – AI Integration & Automation | Full-Stack | Game Developer. Web, backend, and game projects built with modern technologies."
     />
 
     <meta name="robots" content="index, follow" />
@@ -48,7 +35,7 @@
     <meta property="og:title" content="Aviv's Portfolio" />
     <meta
       property="og:description"
-      content="Full-Stack & Game Developer | AI Integration & Automation. Web, backend, and game projects built with modern technologies."
+      content="AI Integration & Automation | Full-Stack | Game Developer. Web, backend, and game projects built with modern technologies."
     />
     <meta property="og:url" content="https://avivs-portfolio.onrender.com" />
     <meta
@@ -61,7 +48,7 @@
     <meta name="twitter:title" content="Aviv's Portfolio" />
     <meta
       name="twitter:description"
-      content="Full-Stack & Game Developer | AI Integration & Automation. Web, backend, and game projects built with modern technologies."
+      content="AI Integration & Automation | Full-Stack | Game Developer. Web, backend, and game projects built with modern technologies."
     />
     <meta
       name="twitter:image"
@@ -72,7 +59,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Aviv Tenenbaum Haddar",
-        "jobTitle": "Full-Stack & Game Developer | AI Integration & Automation",
+        "jobTitle": "AI Integration & Automation | Full-Stack | Game Developer",
         "url": "https://avivs-portfolio.onrender.com",
         "sameAs": [
           "https://github.com/SwaggZ",

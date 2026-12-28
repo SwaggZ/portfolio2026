@@ -185,6 +185,8 @@ export default function Landing() {
             <SegmentToggle
               leftLabel="Work"
               rightLabel="Education"
+              linkLabel="Projects"
+              onLink={() => navigate("/projects")}
               value={segment}
               onChange={setSegment}
             />

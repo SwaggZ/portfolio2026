@@ -1,5 +1,4 @@
 import "./../styles/navbar.css";
-import ThemeToggle from "./ThemeToggle";
 import { useNavigate } from "react-router-dom";
 
 export default function Navbar({ active = "home" }) {
@@ -15,19 +14,6 @@ export default function Navbar({ active = "home" }) {
           >
             Home
           </button>
-
-          <button
-            className={`navBtn ${active === "projects" ? "active" : ""}`}
-            onClick={() => navigate("/projects")}
-          >
-            Projects
-          </button>
-        </div>
-
-        <div className="navRight">
-          <div className="navRight">
-            <ThemeToggle />
-          </div>
         </div>
       </nav>
     </header>

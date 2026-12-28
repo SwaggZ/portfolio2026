@@ -1,6 +1,7 @@
-/** When the headline doesn't fit on one line, it breaks after a "|" instead of mid-phrase. */
+/** When the headline doesn't fit on one line, it breaks after the first "|" instead of mid-phrase. */
 export default function Headline({ text }) {
-  const parts = text.split(" | ");
+  const [first, ...rest] = text.split(" | ");
+  const parts = rest.length ? [first, rest.join(" | ")] : [first];
 
   return parts.map((part, i) => (
     <span key={part}>
