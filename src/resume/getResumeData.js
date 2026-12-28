@@ -95,7 +95,7 @@ export function getResumeData(limits = {}) {
     header: {
       name: "Aviv Tenenbaum Haddar",
       title: HEADLINE,
-      location: "Modi'in, Israel",
+      location: "Haifa, Israel",
       email: "avivdth@gmail.com",
       links: [
         { label: "GitHub", url: "https://github.com/SwaggZ" },
