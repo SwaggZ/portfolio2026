@@ -1,0 +1,136 @@
+[
+  {
+    "id": "technion-mcp",
+    "score": 99,
+    "featured": true,
+    "title": "Technion MCP",
+    "tagline": "One connector that lets AI assistants work with a team's everyday tools",
+    "problem": "An IT team's work is spread across tickets, tasks, documentation, email and the computers themselves. An AI assistant can only help if it can reach those tools safely, as the person who is asking.",
+    "flowTitle": "How a request travels",
+    "flow": [
+      { "title": "AI assistant", "text": "The person asks in plain language, in the assistant they already use." },
+      { "title": "Secure gateway", "text": "Checks who is asking and which tools they may use." },
+      { "title": "Personal session", "text": "Each person signs in with their own Microsoft account, so their own permissions apply." },
+      { "title": "Work tools", "text": "The action runs and the answer goes back to the assistant." }
+    ],
+    "features": [
+      "Read, create and update tickets and Planner tasks",
+      "Search and write team documentation in Microsoft Loop",
+      "Find and send email, with approval rules",
+      "Run pre-approved fixes and reviewed scripts on computers",
+      "Schedule tasks and reports to run later or repeatedly",
+      "Search a knowledge base of past solutions",
+      "Admin tools to manage people, access and scheduled tasks"
+    ],
+    "safety": [
+      "People work under their own identity and permissions",
+      "Sensitive actions are prepared first and run only after a clear yes",
+      "Computer fixes come from an approved list or are reviewed before they run"
+    ],
+    "tools": ["MCP", "Node.js", "OAuth 2.1", "Microsoft 365", "SharePoint", "PowerShell", "Python", "Linux"]
+  },
+  {
+    "id": "alumni-newsletter",
+    "score": 89,
+    "title": "Alumni Newsletter",
+    "tagline": "A weekly Hebrew newsletter, collected by AI and approved by a person",
+    "problem": "Keeping current and past students up to date means finding relevant jobs, tools and events for every course, every week.",
+    "flowTitle": "From search to published issue",
+    "flow": [
+      { "title": "Search", "text": "Every week the system searches the web for each course." },
+      { "title": "Summarize", "text": "AI keeps the relevant pages and writes short Hebrew summaries." },
+      { "title": "Verify", "text": "Code checks each item against its source page and drops what it cannot support." },
+      { "title": "Approve", "text": "An editor reviews the draft before anything is published or sent." }
+    ],
+    "features": [
+      "Automatic weekly draft",
+      "Reader site with an archive and a subscribe form",
+      "Admin screens for courses, announcements and subscribers",
+      "Works with a local AI model or the Claude API"
+    ],
+    "tools": ["Node.js", "SQLite", "LLM", "Docker", "Hebrew RTL"]
+  },
+  {
+    "id": "classroom-control",
+    "score": 88,
+    "title": "Classroom Control",
+    "tagline": "One web app for air conditioners, projectors and screens in classrooms",
+    "problem": "Every classroom has different equipment and remotes, and there is no single place to see or control them.",
+    "flowTitle": "How a command reaches the room",
+    "flow": [
+      { "title": "Web app", "text": "A Hebrew interface for phones, tablets and desktops." },
+      { "title": "Backend", "text": "Validates the request, keeps schedules and logs commands." },
+      { "title": "Device layer", "text": "One abstraction over different kinds of hardware." },
+      { "title": "Equipment", "text": "Infrared controllers, network projectors and room sensors." }
+    ],
+    "features": [
+      "Remote control per classroom",
+      "Live temperature and humidity",
+      "One-touch presets such as start and end of class",
+      "Scheduled actions",
+      "Shows whether a device state is confirmed or only estimated"
+    ],
+    "tools": ["Python", "FastAPI", "React", "TypeScript", "Home Assistant", "PJLink", "IoT", "Docker"]
+  },
+  {
+    "id": "conference-site",
+    "score": 70,
+    "title": "Conference Site Migration",
+    "tagline": "Moving a WordPress conference site to Azure",
+    "problem": "A conference site needed to keep its design and lead form without running a WordPress server.",
+    "flowTitle": "How a lead is handled",
+    "flow": [
+      { "title": "Static site", "text": "The site is served as static files on Azure." },
+      { "title": "Contact form", "text": "A small script validates the input and filters spam." },
+      { "title": "Serverless function", "text": "An Azure Function checks the submission again." },
+      { "title": "Delivery", "text": "The lead is emailed to the team, and the visitor sees an error if delivery fails." }
+    ],
+    "features": [
+      "Existing design and paths kept",
+      "Email delivery through Microsoft Graph",
+      "Optional webhook for automation"
+    ],
+    "tools": ["Azure Static Web Apps", "Azure Functions", "Microsoft Graph", "JavaScript"]
+  },
+  {
+    "id": "classroom-manager",
+    "score": 60,
+    "title": "Classroom Manager",
+    "tagline": "A Windows tool for tracking the computers in every classroom",
+    "problem": "Knowing which classroom computers are on, and which keep failing, meant checking them one by one.",
+    "flowTitle": "How it works",
+    "flow": [
+      { "title": "Scan", "text": "Scans a classroom's address range and finds the computers." },
+      { "title": "Organize", "text": "Each computer gets a station, details and notes." },
+      { "title": "Monitor", "text": "Checks on a timer which computers are online." },
+      { "title": "Follow up", "text": "Problem machines are flagged and crashes are logged." }
+    ],
+    "features": [
+      "A tab per classroom",
+      "Automatic computer names",
+      "Search across all classrooms"
+    ],
+    "tools": ["PowerShell", "Windows", "Networking"]
+  },
+  {
+    "id": "the-council",
+    "score": 82,
+    "personal": true,
+    "title": "The Council",
+    "tagline": "Claude, Codex and Gemini debate a question or write code together",
+    "problem": "Comparing answers from several AI models usually means copying text between them by hand.",
+    "flowTitle": "How a session runs",
+    "flow": [
+      { "title": "Question", "text": "You ask, attach files and choose how many rounds." },
+      { "title": "Opening", "text": "Each model answers on its own." },
+      { "title": "Replies", "text": "The models respond to each other." },
+      { "title": "Resolution", "text": "One of them chairs and sums up." }
+    ],
+    "features": [
+      "Terminal and browser versions",
+      "Discussion mode and code-writing mode",
+      "Download the results as files"
+    ],
+    "tools": ["Node.js", "Express", "Claude Code", "Codex CLI", "Antigravity CLI"]
+  }
+]

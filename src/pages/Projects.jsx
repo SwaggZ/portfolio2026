@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
 import Navbar from "../components/Navbar";
 import projectsData from "../data/projects.json";
+import workProjects from "../data/workProjects.json";
+import "../styles/work.css";
+import { Link } from "react-router-dom";
 import "../styles/projectsPage.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -13,6 +16,16 @@ import { fadeUp } from "../animations/fadeUp";
 
 import { useEffect } from "react";
 import { setMeta, setOg, setCanonical } from "../utills/seo";
+
+const workCards = workProjects.map((p) => ({
+  id: p.id,
+  title: p.title,
+  subtitle: p.tagline,
+  tags: p.tools,
+  score: p.score,
+  steps: p.flow.map((step) => step.title),
+  detailsUrl: `/work/${p.id}`,
+}));
 
 function openInNewTab(url) {
   window.open(url, "_blank", "noopener,noreferrer");
@@ -43,7 +56,10 @@ export default function Projects() {
     setCanonical(`${base}/projects`);
   }, []);
 
-  const allProjects = (projectsData.all ?? projectsData.featured ?? [])
+  const allProjects = [
+    ...(projectsData.all ?? projectsData.featured ?? []),
+    ...workCards,
+  ]
     .sort((a, b) => (b.score || 0) - (a.score || 0)); // sort by score descending
 
   const [query, setQuery] = useState("");
@@ -98,7 +114,7 @@ export default function Projects() {
           <div>
             <h1 className="projectsTitle">Projects</h1>
             <p className="projectsSubtitle">
-              A collection of projects I built — personal, academic, and
+              A collection of projects I built — work, personal, academic, and
               experimental.
             </p>
           </div>
@@ -162,7 +178,9 @@ export default function Projects() {
                     loading="lazy"
                   />
                 ) : (
-                  <div className="pPlaceholder">No image yet</div>
+                  <div className="pPlaceholder">
+                    {p.steps ? p.steps.join(" → ") : "No image yet"}
+                  </div>
                 )}
               </div>
 
@@ -184,6 +202,12 @@ export default function Projects() {
                 </div>
 
                 <div className="pLinks">
+                  {p.detailsUrl ? (
+                    <Link className="workButton" to={p.detailsUrl}>
+                      How it works
+                    </Link>
+                  ) : null}
+
                   {p.sourceUrl ? (
                     <button
                       className="pBtn"

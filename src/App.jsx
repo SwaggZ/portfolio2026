@@ -3,6 +3,7 @@ import BackgroundCubes from "./components/BackgroundCubes";
 import Landing from "./pages/Landing";
 import Projects from "./pages/Projects";
 import ResumePage from "./pages/ResumePage";
+import WorkProject from "./pages/WorkProject";
 import "./App.css";
 import FooterBar from "../src/components/FooterBar";
 
@@ -27,6 +28,7 @@ export default function App() {
             <Route path="/" element={<Landing />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/resume" element={<ResumePage />} />
+            <Route path="/work/:id" element={<WorkProject />} />
           </Routes>
         </div>
         <FooterBar />

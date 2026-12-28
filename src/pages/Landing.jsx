@@ -5,6 +5,7 @@ import SegmentToggle from "../components/SegmentToggle";
 import TimelineSection from "../components/TimeLineSection";
 import ProjectsCarousel from "../components/ProjectCarousel";
 import TechnologiesGrid from "../components/TechnologiesGrid";
+import FeaturedWork from "../components/FeaturedWork";
 import experience from "../data/experience.json";
 import { HEADLINE } from "../data/headline";
 import "../styles/landing.css";
@@ -172,6 +173,10 @@ export default function Landing() {
             </div>
           </motion.div>
         </motion.section>
+
+        <motion.div variants={fadeUp} initial="hidden" animate="visible">
+          <FeaturedWork />
+        </motion.div>
 
         {/* WORK / EDUCATION */}
         <motion.section
