@@ -1,50 +1,29 @@
 import "./../styles/toggle.css";
 
-/** Two tabs, plus an optional third button that opens another page. */
-export default function SegmentToggle({
-  leftLabel,
-  rightLabel,
-  linkLabel,
-  onLink,
-  value,
-  onChange,
-}) {
-  const isRight = value === "right";
+export default function SegmentToggle({ options, value, onChange }) {
+  const index = options.findIndex((option) => option.value === value);
 
   return (
     <div
       className="segWrap"
       role="tablist"
       aria-label="Section toggle"
-      style={{ ["--seg-x"]: isRight ? "1" : "0" }}
+      style={{ ["--seg-x"]: index }}
     >
       <div className="segIndicator" aria-hidden="true" />
 
-      <button
-        type="button"
-        className={`segBtn ${value === "left" ? "selected" : ""}`}
-        onClick={() => onChange("left")}
-        role="tab"
-        aria-selected={value === "left"}
-      >
-        {leftLabel}
-      </button>
-
-      <button
-        type="button"
-        className={`segBtn ${value === "right" ? "selected" : ""}`}
-        onClick={() => onChange("right")}
-        role="tab"
-        aria-selected={value === "right"}
-      >
-        {rightLabel}
-      </button>
-
-      {linkLabel && (
-        <button type="button" className="segBtn" onClick={onLink}>
-          {linkLabel}
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          className={`segBtn ${value === option.value ? "selected" : ""}`}
+          onClick={() => onChange(option.value)}
+          role="tab"
+          aria-selected={value === option.value}
+        >
+          {option.label}
         </button>
-      )}
+      ))}
     </div>
   );
 }

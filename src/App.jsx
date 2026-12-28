@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import BackgroundCubes from "./components/BackgroundCubes";
 import Landing from "./pages/Landing";
-import Projects from "./pages/Projects";
+
 import ResumePage from "./pages/ResumePage";
 import WorkProject from "./pages/WorkProject";
 import "./App.css";
@@ -26,7 +26,7 @@ export default function App() {
         <div className="appContent">
           <Routes>
             <Route path="/" element={<Landing />} />
-            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects" element={<Landing />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/work/:id" element={<WorkProject />} />
           </Routes>

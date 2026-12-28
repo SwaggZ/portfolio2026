@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import Navbar from "../components/Navbar";
 import projectsData from "../data/projects.json";
 import { workCards } from "../data/workCards";
 import "../styles/work.css";
@@ -14,8 +13,6 @@ import {
 import { motion } from "framer-motion";
 import { fadeUp } from "../animations/fadeUp";
 
-import { useEffect } from "react";
-import { setMeta, setOg, setCanonical } from "../utills/seo";
 
 function openInNewTab(url) {
   window.open(url, "_blank", "noopener,noreferrer");
@@ -29,22 +26,7 @@ function uniqTags(projects) {
   return Array.from(set).sort((a, b) => a.localeCompare(b));
 }
 
-export default function Projects() {
-  useEffect(() => {
-    const base = "https://avivs-portfolio.onrender.com";
-    document.title = "Projects | Aviv Tenenbaum";
-    setMeta(
-      "description",
-      "A curated list of my projects, including source code and live demos."
-    );
-    setOg("og:title", "Projects | Aviv Tenenbaum");
-    setOg(
-      "og:description",
-      "A curated list of my projects, including source code and live demos."
-    );
-    setOg("og:url", `${base}/projects`);
-    setCanonical(`${base}/projects`);
-  }, []);
+export default function ProjectsSection() {
 
   const allProjects = [
     ...(projectsData.all ?? projectsData.featured ?? []),
@@ -86,15 +68,7 @@ export default function Projects() {
   }, [allProjects, query, tag, sort]);
 
   return (
-    <div className="projectsRoot">
-      <Navbar active="projects" />
-
-      <motion.main
-        className="projectsMain"
-        variants={fadeUp}
-        initial="hidden"
-        animate="visible"
-      >
+    <section className="sectionBlock">
         <motion.header
           className="projectsHeader"
           variants={fadeUp}
@@ -102,7 +76,7 @@ export default function Projects() {
           animate="visible"
         >
           <div>
-            <h1 className="projectsTitle">Projects</h1>
+            <h2 className="projectsTitle">Projects</h2>
             <p className="projectsSubtitle">
               A collection of projects I built — work, personal, academic, and
               experimental.
@@ -224,7 +198,6 @@ export default function Projects() {
             <div className="emptyState">No projects found.</div>
           ) : null}
         </motion.section>
-      </motion.main>
-    </div>
+    </section>
   );
 }

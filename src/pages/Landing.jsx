@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
-import Navbar from "../components/Navbar";
 import Headline from "../components/Headline";
 import SegmentToggle from "../components/SegmentToggle";
 import TimelineSection from "../components/TimeLineSection";
 import ProjectsCarousel from "../components/ProjectCarousel";
 import TechnologiesGrid from "../components/TechnologiesGrid";
+import ProjectsSection from "../components/ProjectsSection";
 import { workCards } from "../data/workCards";
 import experience from "../data/experience.json";
 import { HEADLINE } from "../data/headline";
@@ -22,7 +22,7 @@ import "../styles/projects.css";
 import "../styles/tech.css";
 import "../styles/footer.css";
 
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { useEffect } from "react";
 import { setMeta, setOg, setCanonical } from "../utills/seo";
@@ -67,7 +67,15 @@ export default function Landing() {
 
   const navigate = useNavigate();
 
-  const [segment, setSegment] = useState("left");
+  // Projects has its own address, so links to /projects open that tab
+  const showProjects = useLocation().pathname === "/projects";
+  const [tab, setTab] = useState("work");
+  const segment = showProjects ? "projects" : tab;
+
+  const selectSegment = (value) => {
+    if (value !== "projects") setTab(value);
+    navigate(value === "projects" ? "/projects" : "/");
+  };
 
   const sortedWork = useMemo(() => sortLatestFirst(experience.work ?? []), []);
   const sortedEducation = useMemo(
@@ -75,15 +83,13 @@ export default function Landing() {
     []
   );
 
-  const items = segment === "left" ? sortedWork : sortedEducation;
+  const items = segment === "work" ? sortedWork : sortedEducation;
 
   const openInNewTab = (url) =>
     window.open(url, "_blank", "noopener,noreferrer");
 
   return (
     <div className="landingRoot">
-      <Navbar active="home" />
-
       <main className="landingMain">
         {/* HERO */}
         <motion.section
@@ -183,32 +189,40 @@ export default function Landing() {
         >
           <div className="sectionTop">
             <SegmentToggle
-              leftLabel="Work"
-              rightLabel="Education"
-              linkLabel="Projects"
-              onLink={() => navigate("/projects")}
+              options={[
+                { value: "work", label: "Work" },
+                { value: "education", label: "Education" },
+                { value: "projects", label: "Projects" },
+              ]}
               value={segment}
-              onChange={setSegment}
+              onChange={selectSegment}
             />
           </div>
 
-          <TimelineSection
-            key={segment}
-            title={segment === "left" ? "Work" : "Education"}
-            items={items}
-          />
+          {showProjects ? (
+            <ProjectsSection />
+          ) : (
+            <TimelineSection
+              key={segment}
+              title={segment === "work" ? "Work" : "Education"}
+              items={items}
+            />
+          )}
         </motion.section>
-        <motion.div variants={fadeUp} initial="hidden" animate="visible">
-          <ProjectsCarousel
-            projects={[
-              ...(projectsData.featured ?? []),
-              ...workCards.filter((p) => p.featured),
-            ]
-              .sort((a, b) => (b.score || 0) - (a.score || 0))
-              .slice(0, 5)}
-            onViewMore={() => navigate("/projects")}
-          />
-        </motion.div>
+        {/* The grid already lists these, so hide the carousel on that tab */}
+        {!showProjects && (
+          <motion.div variants={fadeUp} initial="hidden" animate="visible">
+            <ProjectsCarousel
+              projects={[
+                ...(projectsData.featured ?? []),
+                ...workCards.filter((p) => p.featured),
+              ]
+                .sort((a, b) => (b.score || 0) - (a.score || 0))
+                .slice(0, 5)}
+              onViewMore={() => selectSegment("projects")}
+            />
+          </motion.div>
+        )}
 
         <motion.div variants={fadeUp} initial="hidden" animate="visible">
           <TechnologiesGrid items={techData.items} />

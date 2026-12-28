@@ -1,13 +1,13 @@
-/** When the headline doesn't fit on one line, it breaks after the first "|" instead of mid-phrase. */
+/** The part before the first "|" gets its own line, and the rest goes below it. */
 export default function Headline({ text }) {
   const [first, ...rest] = text.split(" | ");
-  const parts = rest.length ? [first, rest.join(" | ")] : [first];
 
-  return parts.map((part, i) => (
-    <span key={part}>
-      <span style={{ display: "inline-block" }}>
-        {i < parts.length - 1 ? `${part} |` : part}
-      </span>{" "}
-    </span>
-  ));
+  return (
+    <>
+      <span style={{ display: "block" }}>{first}</span>
+      {rest.length > 0 && (
+        <span style={{ display: "block" }}>{rest.join(" | ")}</span>
+      )}
+    </>
+  );
 }

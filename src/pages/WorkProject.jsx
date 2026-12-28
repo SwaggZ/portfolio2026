@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import Navbar from "../components/Navbar";
 import WorkFlow from "../components/WorkFlow";
 import workProjects from "../data/workProjects.json";
 import { fadeUp } from "../animations/fadeUp";
@@ -43,8 +42,6 @@ export default function WorkProject() {
 
   return (
     <div>
-      <Navbar active="projects" />
-
       <motion.main
         className="workMain"
         variants={fadeUp}
@@ -52,6 +49,9 @@ export default function WorkProject() {
         animate="visible"
       >
         <article className="workPanel">
+          <Link className="workButton workHome" to="/">
+            ← Home
+          </Link>
           {project ? (
             <>
               <h1 className="workTitle">{project.title}</h1>
