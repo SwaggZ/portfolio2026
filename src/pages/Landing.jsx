@@ -6,7 +6,7 @@ import ProjectsCarousel from "../components/ProjectCarousel";
 import TechnologiesGrid from "../components/TechnologiesGrid";
 import ProjectsSection from "../components/ProjectsSection";
 import { workCards } from "../data/workCards";
-import experience from "../data/experience.json";
+import experience from "../data/experience.json" with { type: "json" };
 import { HEADLINE } from "../data/headline";
 import "../styles/landing.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -26,7 +26,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { useEffect } from "react";
 import { setMeta, setOg, setCanonical } from "../utills/seo";
-import { openResumePdf, openInfrastructureResumePdf } from "../resume/openResumePdf";
+import { openResumePdf } from "../resume/openResumePdf";
 
 function getLatestTimestamp(item) {
   if (!item.positions?.length) return 0;
@@ -125,15 +125,6 @@ export default function Landing() {
                 variants={fadeUp}
               >
                 <span>Resume </span>
-                <FontAwesomeIcon icon={faFileArrowDown} />
-              </motion.button>
-
-              <motion.button
-                className="btnPrimary btnWithIcon"
-                onClick={openInfrastructureResumePdf}
-                variants={fadeUp}
-              >
-                <span>Infrastructure &amp; AI Resume</span>
                 <FontAwesomeIcon icon={faFileArrowDown} />
               </motion.button>
 

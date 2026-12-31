@@ -1,187 +1,59 @@
-import Headline from "../components/Headline";
-import useAutoFitResume from "../hooks/useAutoFitPage";
+import { getResumeData } from "../resume/getResumeData";
 import { openResumePdf } from "../resume/openResumePdf";
 import "../styles/resume.css";
 
 function Section({ title, children }) {
-  return (
-    <section className="rSection">
-      <h2 className="rH2">{title}</h2>
-      <div className="rSectionBody">{children}</div>
-    </section>
-  );
-}
-
-function ProjectItem({ p }) {
-  return (
-    <div className="rItem">
-      <div className="rItemTop">
-        <div className="rItemTitle">{p.title}</div>
-        {p.tags?.length ? (
-          <div className="rItemMeta">{p.tags.slice(0, 4).join(" · ")}</div>
-        ) : null}
-      </div>
-
-      {p.subtitle ? <div className="rItemSub">{p.subtitle}</div> : null}
-      {p.description ? <div className="rItemDesc">{p.description}</div> : null}
-
-      {(p.liveUrl || p.sourceUrl) && (
-        <div className="rItemLinks">
-          {p.liveUrl && (
-            <a className="rMiniLink" href={p.liveUrl}>
-              Live
-            </a>
-          )}
-          {p.sourceUrl && (
-            <a className="rMiniLink" href={p.sourceUrl}>
-              Source
-            </a>
-          )}
-        </div>
-      )}
-    </div>
-  );
+  return <section className="rSection"><h2 className="rH2">{title}</h2>{children}</section>;
 }
 
 export default function ResumePage() {
-  const { pageRef, data } = useAutoFitResume();
-  const {
-    header = {},
-    skills = [],
-    projects = [],
-    work = [],
-    education = [],
-    hobbies = [],
-    languages = [],
-    summary = "",
-  } = data;
-
-  const { links = [] } = header;
-
+  const { header, summary, skills, work, projects, education, languages } = getResumeData();
   return (
-    <main className="rPage" ref={pageRef}>
+    <main className="rPage rSingle">
       <header className="rTop">
         <div>
-          <h1 className="rName">{header.name ?? "Your Name"}</h1>
-          <div className="rTitle">
-            <Headline text={header.title ?? ""} />
-          </div>
-
+          <h1 className="rName">{header.name}</h1>
+          <div className="rTitle">{header.title}</div>
           <div className="rContactLine">
-            {header.location ? <span>{header.location}</span> : null}
-            {header.email ? <span className="dot">•</span> : null}
-            {header.email ? <span>{header.email}</span> : null}
-            {links.length ? <span className="dot">•</span> : null}
-            {links.map((l) => (
-              <a key={l.url} href={l.url} className="rLink">
-                {l.label}
-              </a>
-            ))}
+            <span>{header.location}</span>
+            <span aria-hidden="true">|</span>
+            <a className="rLink" href={`mailto:${header.email}`}>{header.email}</a>
+            {header.links.map((link) => <a key={link.url} href={link.url} className="rLink">{link.label}</a>)}
           </div>
         </div>
-
-        <button className="rBtn noPrint" onClick={openResumePdf}>
-          Download PDF
-        </button>
+        <button className="rBtn noPrint" onClick={openResumePdf}>Download PDF</button>
       </header>
-
-      <div className="rGrid">
-        <div className="rMain">
-          <Section title="Summary">
-            <p className="rP">{summary}</p>
-          </Section>
-
-          <Section title="Key Projects">
-            <div className="rList">
-              {projects.map((p) => (
-                <ProjectItem key={p.id ?? p.title} p={p} />
-              ))}
-            </div>
-          </Section>
-
-          <Section title="Work Experience">
-            <div className="rList">
-              {work.map((w, idx) => (
-                <div key={`${w.org}-${w.role}-${idx}`} className="rItem">
-                  <div className="rItemTop">
-                    <div className="rItemTitle">{w.role}</div>
-                    <div className="rItemMeta">
-                      {w.start} - {w.end}
-                    </div>
-                  </div>
-
-                  <div className="rItemSub">{w.org}</div>
-
-                  {w.description ? (
-                    <div className="rItemDesc">{w.description}</div>
-                  ) : null}
-
-                  {w.bullets?.length ? (
-                    <ul className="rBullets">
-                      {w.bullets.map((b, i) => (
-                        <li key={i}>{b}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          </Section>
+      <Section title="Professional Summary"><p className="rP">{summary}</p></Section>
+      <Section title="Technical Skills">
+        {skills.map((skill) => <p key={skill.label} className="rP rSkillLine"><strong>{skill.label}: </strong>{skill.text}</p>)}
+      </Section>
+      <Section title="Work Experience">
+        <div className="rList">
+          {work.map((item) => (
+            <article className="rItem" key={`${item.role}-${item.start}`}>
+              <div className="rItemTop"><div className="rItemTitle">{item.role}</div><div className="rItemMeta">{item.start} - {item.end}</div></div>
+              <div className="rItemSub">{item.org}</div>
+              <ul className="rBullets">{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+            </article>
+          ))}
         </div>
-
-        <aside className="rSide">
-          <Section title="Education & Certifications">
-            <div className="rList compact">
-              {education.map((e, idx) => (
-                <div key={`${e.org}-${e.role}-${idx}`} className="rItem">
-                  <div className="rItemTop">
-                    <div className="rItemTitle">{e.role}</div>
-                    <div className="rItemMeta">
-                      {e.start} - {e.end}
-                    </div>
-                  </div>
-
-                  <div className="rItemSub">{e.org}</div>
-
-                  {e.bullets?.length ? (
-                    <ul className="rBullets">
-                      {e.bullets.map((b, i) => (
-                        <li key={i}>{b}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          </Section>
-
-          <Section title="Technical Skills">
-            <div className="rChips">
-              {skills.map((s) => (
-                <span key={s} className="rChip">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </Section>
-
-          <Section title="Hobbies">
-            <ul className="rBullets">
-              {hobbies.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-          </Section>
-
-          <Section title="Languages">
-            <ul className="rBullets">
-              {languages.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-          </Section>
-        </aside>
-      </div>
+      </Section>
+      <Section title="Infrastructure & AI Projects">
+        {projects.map((project) => (
+          <p key={project.title} className="rP rSkillLine"><strong>{project.title}: </strong>{project.description}{project.url && <> <a className="rLink" href={project.url}>Project</a></>}</p>
+        ))}
+      </Section>
+      <Section title="Education & Training">
+        <div className="rList compact">
+          {education.map((item) => (
+            <article className="rItem" key={item.title}>
+              <div className="rItemTop"><div className="rItemTitle">{item.title}</div><div className="rItemMeta">{item.dates}</div></div>
+              <div className="rItemSub">{item.org}</div>
+            </article>
+          ))}
+        </div>
+      </Section>
+      <Section title="Languages"><p className="rP">{languages}</p></Section>
     </main>
   );
 }
