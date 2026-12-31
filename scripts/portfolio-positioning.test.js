@@ -37,3 +37,11 @@ test("skill groups and resume reflect supported experience", () => {
   assert.match(JSON.stringify(getResumeData().work[0]), /24 classroom workstations/);
   assert.match(JSON.stringify(experience.work[0]), /24 classroom workstations/);
 });
+
+test("technology icon component has no undefined references", async () => {
+  const { ESLint } = await import("eslint");
+  const eslint = new ESLint();
+  const results = await eslint.lintFiles(["src/components/TechnologiesGrid.jsx"]);
+  assert.equal(results.reduce((total, result) => total + result.errorCount, 0), 0,
+    (await eslint.loadFormatter("stylish")).format(results));
+});

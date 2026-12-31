@@ -12,7 +12,7 @@ import {
 
 const iconMap = {
   faHtml5, faCss3Alt, faJs, faTypeScript: faCode, faReact, faNodeJs,
-  faPython, faJava, faGitAlt, faGithub, faPepperHot, faHashtag, faRobot,
+  faPython, faJava, faGitAlt, faGithub, faDatabase, faHashtag, faRobot,
   faGears, faCloudMeatball, faServer, faUnity, faWindows, faLinux, faDocker,
   faTerminal, faNetworkWired, faUsersGear, faPlug, faMicrochip, faShieldHalved,
 };
