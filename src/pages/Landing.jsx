@@ -26,7 +26,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { useEffect } from "react";
 import { setMeta, setOg, setCanonical } from "../utills/seo";
-import { openResumePdf } from "../resume/openResumePdf";
+import { openResumePdf, openInfrastructureResumePdf } from "../resume/openResumePdf";
 
 function getLatestTimestamp(item) {
   if (!item.positions?.length) return 0;
@@ -125,6 +125,15 @@ export default function Landing() {
                 variants={fadeUp}
               >
                 <span>Resume </span>
+                <FontAwesomeIcon icon={faFileArrowDown} />
+              </motion.button>
+
+              <motion.button
+                className="btnPrimary btnWithIcon"
+                onClick={openInfrastructureResumePdf}
+                variants={fadeUp}
+              >
+                <span>Infrastructure &amp; AI Resume</span>
                 <FontAwesomeIcon icon={faFileArrowDown} />
               </motion.button>
 
