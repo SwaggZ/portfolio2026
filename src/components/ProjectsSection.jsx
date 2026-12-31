@@ -36,7 +36,7 @@ export default function ProjectsSection() {
 
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("All");
-  const [sort, setSort] = useState("newest"); // newest | oldest | az
+  const [sort, setSort] = useState("priority"); // priority | reverse | az
 
   const tags = useMemo(() => ["All", ...uniqTags(allProjects)], [allProjects]);
 
@@ -60,9 +60,9 @@ export default function ProjectsSection() {
       list = list
         .slice()
         .sort((a, b) => (a.title || "").localeCompare(b.title || ""));
-    } else if (sort === "oldest") {
+    } else if (sort === "reverse") {
       list = list.slice().reverse();
-    } // newest = json order
+    } // default: professional project priority
 
     return list;
   }, [allProjects, query, tag, sort]);
@@ -111,8 +111,8 @@ export default function ProjectsSection() {
               value={sort}
               onChange={(e) => setSort(e.target.value)}
             >
-              <option value="newest">Newest</option>
-              <option value="oldest">Oldest</option>
+              <option value="priority">Featured first</option>
+              <option value="reverse">Reverse priority</option>
               <option value="az">A-Z</option>
             </select>
           </div>

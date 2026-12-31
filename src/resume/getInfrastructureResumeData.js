@@ -25,7 +25,7 @@ export function getInfrastructureResumeData(header) {
       position("work-technion-network-administrator-2026", [
         "Administer and troubleshoot enterprise Windows systems, network infrastructure and IT services; support endpoint deployment and technical incident resolution.",
         "Develop and integrate AI agents using MCP for remote diagnostics, infrastructure management, operational monitoring and reporting.",
-        "Plan infrastructure improvements including server and storage solutions, and document technical processes and troubleshooting procedures.",
+        "Validated database connectivity and access configuration across 24 classroom workstations; plan server and storage improvements.",
       ]),
       position("work-idf-tech-specialist-2025", [
         "Provided technical consulting and instruction, led data optimization initiatives and advised on network administration and project implementation.",

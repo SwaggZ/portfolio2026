@@ -1,106 +1,204 @@
 {
-  "items": [
+  "groups": [
     {
-      "id": "html",
-      "name": "HTML",
-      "fa": "faHtml5",
-      "color": "#e34f26"
+      "title": "Infrastructure & networking",
+      "items": [
+        {
+          "id": "windows",
+          "name": "Windows administration",
+          "fa": "faWindows",
+          "color": "#2196f3"
+        },
+        {
+          "id": "ad",
+          "name": "Active Directory",
+          "fa": "faUsersGear",
+          "color": "#60a5fa"
+        },
+        {
+          "id": "virtualization",
+          "name": "Virtualization",
+          "fa": "faServer",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "networking",
+          "name": "Networking",
+          "fa": "faNetworkWired",
+          "color": "#14b8a6"
+        },
+        {
+          "id": "linux",
+          "name": "Linux fundamentals",
+          "fa": "faLinux",
+          "color": "#f0b429"
+        },
+        {
+          "id": "cisco",
+          "name": "Cisco fundamentals",
+          "fa": "faNetworkWired",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "docker",
+          "name": "Docker",
+          "fa": "faDocker",
+          "color": "#2496ed"
+        }
+      ]
     },
     {
-      "id": "css",
-      "name": "CSS",
-      "fa": "faCss3Alt",
-      "color": "#1572b6"
+      "title": "AI systems & integration",
+      "items": [
+        {
+          "id": "mcp",
+          "name": "Model Context Protocol (MCP)",
+          "fa": "faPlug",
+          "color": "#a855f7"
+        },
+        {
+          "id": "agents",
+          "name": "AI agents",
+          "fa": "faRobot",
+          "color": "#a855f7"
+        },
+        {
+          "id": "local-models",
+          "name": "Local LLM experimentation",
+          "fa": "faMicrochip",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "oauth",
+          "name": "OAuth 2.1",
+          "fa": "faShieldHalved",
+          "color": "#14b8a6"
+        },
+        {
+          "id": "m365",
+          "name": "Microsoft 365",
+          "fa": "faWindows",
+          "color": "#60a5fa"
+        },
+        {
+          "id": "rest",
+          "name": "REST APIs",
+          "fa": "faCloudMeatball",
+          "color": "#03b3e8"
+        }
+      ]
     },
     {
-      "id": "js",
-      "name": "JavaScript",
-      "fa": "faJs",
-      "color": "#f7df1e"
+      "title": "Automation & scripting",
+      "items": [
+        {
+          "id": "powershell",
+          "name": "PowerShell",
+          "fa": "faTerminal",
+          "color": "#3b82f6"
+        },
+        {
+          "id": "python",
+          "name": "Python",
+          "fa": "faPython",
+          "color": "#3776ab"
+        },
+        {
+          "id": "bash",
+          "name": "Bash",
+          "fa": "faTerminal",
+          "color": "#8bc34a"
+        },
+        {
+          "id": "automation",
+          "name": "Automation",
+          "fa": "faGears",
+          "color": "#14b8a6"
+        },
+        {
+          "id": "node",
+          "name": "Node.js",
+          "fa": "faNodeJs",
+          "color": "#339933"
+        },
+        {
+          "id": "git",
+          "name": "Git",
+          "fa": "faGitAlt",
+          "color": "#f05032"
+        },
+        {
+          "id": "github",
+          "name": "GitHub",
+          "fa": "faGithub",
+          "color": "#888888"
+        }
+      ]
     },
     {
-      "id": "ts",
-      "name": "TypeScript",
-      "fa": "faTypeScript",
-      "color": "#3178c6"
-    },
-    {
-      "id": "react",
-      "name": "React",
-      "fa": "faReact",
-      "color": "#219abb"
-    },
-    {
-      "id": "node",
-      "name": "Node.js",
-      "fa": "faNodeJs",
-      "color": "#339933"
-    },
-    {
-      "id": "python",
-      "name": "Python",
-      "fa": "faPython",
-      "color": "#3776ab"
-    },
-    {
-      "id": "java",
-      "name": "Java",
-      "fa": "faJava",
-      "color": "#ea2d2e"
-    },
-    {
-      "id": "git",
-      "name": "Git",
-      "fa": "faGitAlt",
-      "color": "#f05032"
-    },
-    {
-      "id": "github",
-      "name": "GitHub",
-      "fa": "faGithub",
-      "color": "#888888"
-    },
-    {
-      "id": "flstudio",
-      "name": "Fl Studio",
-      "fa": "faPepperHot",
-      "color": "#eb7130"
-    },
-    {
-      "id": "csharp",
-      "name": "C#",
-      "fa": "faHashtag",
-      "color": "#a46bff"
-    },
-    {
-      "id": "ai-integration",
-      "name": "AI Integration",
-      "fa": "faRobot",
-      "color": "#a855f7"
-    },
-    {
-      "id": "automation",
-      "name": "Automation",
-      "fa": "faGears",
-      "color": "#14b8a6"
-    },
-    {
-      "id": "rest",
-      "name": "Rest API",
-      "fa": "faCloudMeatball",
-      "color": "#03b3e8"
-    },
-    {
-      "id": "render",
-      "name": "Render Hosting",
-      "fa": "faServer",
-      "color": "#888888"
-    },
-    {
-      "id": "unity",
-      "name": "Unity Game Engine",
-      "fa": "faUnity",
-      "color": "#888888"
+      "title": "Software development & creative tools",
+      "items": [
+        {
+          "id": "js",
+          "name": "JavaScript",
+          "fa": "faJs",
+          "color": "#f7df1e"
+        },
+        {
+          "id": "ts",
+          "name": "TypeScript",
+          "fa": "faTypeScript",
+          "color": "#3178c6"
+        },
+        {
+          "id": "react",
+          "name": "React",
+          "fa": "faReact",
+          "color": "#219abb"
+        },
+        {
+          "id": "html",
+          "name": "HTML",
+          "fa": "faHtml5",
+          "color": "#e34f26"
+        },
+        {
+          "id": "css",
+          "name": "CSS",
+          "fa": "faCss3Alt",
+          "color": "#1572b6"
+        },
+        {
+          "id": "java",
+          "name": "Java",
+          "fa": "faJava",
+          "color": "#ea2d2e"
+        },
+        {
+          "id": "csharp",
+          "name": "C#",
+          "fa": "faHashtag",
+          "color": "#a46bff"
+        },
+        {
+          "id": "render",
+          "name": "Render Hosting",
+          "fa": "faServer",
+          "color": "#888888"
+        },
+        {
+          "id": "unity",
+          "name": "Unity Game Engine",
+          "fa": "faUnity",
+          "color": "#888888"
+        },
+        {
+          "id": "flstudio",
+          "name": "Fl Studio",
+          "fa": "faPepperHot",
+          "color": "#eb7130"
+        }
+      ]
     }
   ]
 }

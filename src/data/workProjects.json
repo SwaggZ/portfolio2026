@@ -4,7 +4,7 @@
     "score": 100,
     "featured": true,
     "title": "Technion MCP",
-    "tagline": "One connector that lets AI assistants work with a team's everyday tools",
+    "tagline": "Permission-aware AI integration for IT operations, diagnostics and automation",
     "problem": "An IT team's work is spread across tickets, tasks, documentation, email and the computers themselves. An AI assistant can only help if it can reach those tools safely, as the person who is asking.",
     "flowTitle": "How a request travels",
     "flow": [
@@ -52,9 +52,10 @@
   },
   {
     "id": "classroom-control",
-    "score": 91,
+    "score": 98,
+    "featured": true,
     "title": "Classroom Control",
-    "tagline": "One web app for air conditioners, projectors and screens in classrooms",
+    "tagline": "Centralized classroom device monitoring, remote control and scheduled automation",
     "problem": "Every classroom has different equipment and remotes, and there is no single place to see or control them.",
     "flowTitle": "How a command reaches the room",
     "flow": [
@@ -74,9 +75,10 @@
   },
   {
     "id": "classroom-manager",
-    "score": 55,
+    "score": 99,
+    "featured": true,
     "title": "Classroom Manager",
-    "tagline": "A Windows tool for tracking the computers in every classroom",
+    "tagline": "PowerShell-based network discovery, endpoint monitoring and fault tracking",
     "problem": "Knowing which classroom computers are on, and which keep failing, meant checking them one by one.",
     "flowTitle": "How it works",
     "flow": [

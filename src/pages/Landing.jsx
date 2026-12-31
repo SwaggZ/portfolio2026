@@ -7,7 +7,7 @@ import TechnologiesGrid from "../components/TechnologiesGrid";
 import ProjectsSection from "../components/ProjectsSection";
 import { workCards } from "../data/workCards";
 import experience from "../data/experience.json" with { type: "json" };
-import { HEADLINE } from "../data/headline";
+import { HEADLINE, DESCRIPTION } from "../data/headline";
 import "../styles/landing.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFileArrowDown, faEnvelope } from "@fortawesome/free-solid-svg-icons";
@@ -54,13 +54,15 @@ export default function Landing() {
     document.title = `Aviv Tenenbaum | ${HEADLINE}`;
     setMeta(
       "description",
-      `${HEADLINE}. Based in Israel. React projects, experience, and contact.`
+      DESCRIPTION
     );
     setOg("og:title", `Aviv Tenenbaum | ${HEADLINE}`);
     setOg(
       "og:description",
-      `${HEADLINE}. Based in Israel. React projects, experience, and contact.`
+      DESCRIPTION
     );
+    setMeta("twitter:title", `Aviv Tenenbaum | ${HEADLINE}`);
+    setMeta("twitter:description", DESCRIPTION);
     setOg("og:url", `${base}/`);
     setCanonical(`${base}/`);
   }, []);
@@ -111,10 +113,10 @@ export default function Landing() {
               <Headline text={HEADLINE} />
             </motion.h1>
             <motion.p className="heroSubtitle" variants={fadeUp}>
-              Loves <span className="pill">Coding</span>,{" "}
-              <span className="pill">Tech</span>,{" "}
-              <span className="pill">Gym</span> and{" "}
-              <span className="pill">Producing Music</span>.
+              I build and maintain IT infrastructure, automate technical
+              operations, and integrate AI agents with enterprise systems.
+              With technical experience since 2020, I am also pursuing
+              software engineering studies at the Open University of Israel.
             </motion.p>
 
             <motion.div className="heroActions" variants={fadeUp}>
@@ -225,7 +227,7 @@ export default function Landing() {
         )}
 
         <motion.div variants={fadeUp} initial="hidden" animate="visible">
-          <TechnologiesGrid items={techData.items} />
+          <TechnologiesGrid groups={techData.groups} />
         </motion.div>
       </main>
     </div>
