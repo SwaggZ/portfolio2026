@@ -29,6 +29,9 @@ test("skill groups and resume reflect supported experience", () => {
   const names = technologies.groups.flatMap((g) => g.items.map((t) => t.name));
   assert.ok(names.includes("Linux fundamentals"));
   assert.ok(names.includes("PowerShell"));
+  assert.ok(names.includes("Render & Vercel Hosting"));
+  assert.ok(names.includes("Supabase"));
+  assert.ok(!names.includes("Fl Studio"));
   assert.equal(new Set(names).size, names.length);
   assert.doesNotMatch(names.join(" "), /Kubernetes|Red Hat|Ansible|Jenkins|Slurm|InfiniBand|RDMA/i);
   assert.match(JSON.stringify(getResumeData().work[0]), /24 classroom workstations/);

@@ -5,7 +5,7 @@ import {
   faGithub, faReact, faUnity, faWindows, faLinux, faDocker,
 } from "@fortawesome/free-brands-svg-icons";
 import {
-  faCloudMeatball, faCode, faGears, faHashtag, faPepperHot, faRobot,
+  faCloudMeatball, faCode, faGears, faHashtag, faDatabase, faRobot,
   faServer, faTerminal, faNetworkWired, faUsersGear, faPlug,
   faMicrochip, faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";

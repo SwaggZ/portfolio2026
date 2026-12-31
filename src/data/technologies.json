@@ -136,7 +136,7 @@
       ]
     },
     {
-      "title": "Software development & creative tools",
+      "title": "Software development & hosting",
       "items": [
         {
           "id": "js",
@@ -182,7 +182,7 @@
         },
         {
           "id": "render",
-          "name": "Render Hosting",
+          "name": "Render & Vercel Hosting",
           "fa": "faServer",
           "color": "#888888"
         },
@@ -193,10 +193,10 @@
           "color": "#888888"
         },
         {
-          "id": "flstudio",
-          "name": "Fl Studio",
-          "fa": "faPepperHot",
-          "color": "#eb7130"
+          "id": "supabase",
+          "name": "Supabase",
+          "fa": "faDatabase",
+          "color": "#3ecf8e"
         }
       ]
     }
